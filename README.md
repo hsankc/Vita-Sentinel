@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vita Sentinel - Agentic İşlem Güvenlik Duvarı
 
-## Getting Started
+![Vita Sentinel Dashboard](./public/window.svg) <!-- Ekran görüntüsü yolunu daha sonra değiştirebilirsin -->
 
-First, run the development server:
+**Vita Sentinel**, Monad ekosistemi için özel olarak tasarlanmış yapay zeka destekli, "agentic" bir işlem güvenlik katmanıdır. Cüzdanınız ile potansiyel olarak zararlı akıllı sözleşmeler arasında akıllı bir güvenlik duvarı görevi görür.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+*Sadece onaylama. Anla. Simüle Et. Koru.*
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🌟 Problem
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Hızlı inovasyon ve karmaşık akıllı sözleşme etkileşimleriyle karakterize edilen Web3 alanı, oltalama (phishing) saldırıları, kötü niyetli imza talepleri ve şeffaf olmayan işlem verileriyle doludur. Kullanıcılar genellikle işlemleri körü körüne imzalar; karmaşık onaltılık (hex) dizeleri deşifre edemez veya etkileşimde bulundukları sözleşmelerin altında yatan mantığı anlayamazlar.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛡️ Çözüm: Vita Sentinel
 
-## Learn More
+Vita Sentinel, işlem verilerini yürütülmeden *önce* yakalar ve analiz eder. Karmaşık hex calldata'sını (işlem verisini) insanların okuyabileceği, eyleme dönüştürülebilir istihbarata çevirir.
 
-To learn more about Next.js, take a look at the following resources:
+### Ana Özellikler
+*   **Derin Hex Analizi:** Bir fonksiyon çağrısının (örn. `approve`, `transferFrom` veya özel drainer mantığı) gerçek amacını ortaya çıkarmak için işlem calldata'sını anında deşifre eder.
+*   **Agentic Yapay Zeka Simülasyonu:** LLM'ler (OpenAI GPT-4o-mini) tarafından desteklenen Vita Sentinel, işlem bağlamını "simüle eder" ve teknik ancak anlaşılması kolay bir karar (SECURE - GÜVENLİ veya DANGEROUS - TEHLİKELİ) üretir.
+*   **Siberpunk UI/UX:** Güvenlik tarama sürecini gerçek zamanlı olarak görselleştiren, Monad'ın paralel yürütme motorundan (parallel execution) ilham alan eşzamanlı kontrolleri gösteren, terminal tarzı, sürükleyici bir arayüz.
+*   **Demo Modu:** Gerçek bir cüzdan bağlamadan güvenlik duvarını test etmek için yerleşik güvenli ve tehlikeli işlem senaryoları.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🚀 Kullanılan Teknolojiler
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+*   **Next.js 14+ (App Router):** Yüksek performanslı, React tabanlı frontend için.
+*   **Wagmi & RainbowKit:** Sağlam, birleştirilmiş cüzdan bağlantısı ve Web3 etkileşimleri için.
+*   **Monad Testnet:** Hızlı ve EVM uyumlu Monad ekosistemine bağlanmak üzere yerel olarak yapılandırıldı.
+*   **Tailwind CSS & Framer Motion:** Şık, siberpunk temalı arayüz ve akıcı animasyonlar için.
+*   **OpenAI API:** Bağlamsal güvenlik analizi ve kararlar üretmek için.
 
-## Deploy on Vercel
+## 🛠️ Başlangıç (Yerel Geliştirme)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Gereksinimler
+*   Node.js (v18 veya üzeri)
+*   npm, yarn veya pnpm
+*   OpenAI API Anahtarı
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Kurulum adımları
+
+1.  **Repoyu klonlayın:**
+    ```bash
+    git clone https://github.com/hsankc/Vita-Sentinel.git
+    cd Vita-Sentinel
+    ```
+
+2.  **Bağımlılıkları yükleyin:**
+    ```bash
+    npm install
+    # veya yarn install
+    ```
+
+3.  **Ortam Ayarları:**
+    `.env.example` dosyasının adını `.env.local` olarak değiştirin ve kendi OpenAI API anahtarınızı ekleyin:
+    ```env
+    OPENAI_API_KEY=senin_gercek_api_anahtarin
+    ```
+
+4.  **Geliştirme sunucusunu başlatın:**
+    ```bash
+    npm run dev
+    ```
+
+5.  Projenin çalıştığını görmek için tarayıcınızdan [http://localhost:3000](http://localhost:3000) adresine gidin.
+
+## 🔧 Nasıl Çalışıyor? (Arka Plan)
+
+1.  **Giriş:** Kullanıcı bir Hedef Kontrat (Target Contract) adresi ve İşlem Verisi (Transaction Calldata - HEX) sağlar.
+2.  **Simülasyon Motoru:** Frontend görsel bir "tarama" başlatır ve karmaşık güvenlik kontrollerini taklit eden UI bileşenleri render eder.
+3.  **Yapay Zeka Analizi (API):** Girilen veriler, Next.js uygulamasının `/api/analyze` rotasına gönderilir.
+4.  **LLM İşlemi:** OpenAI modeli, siber güvenlik uzmanı olarak hareket etmesi için kesin bir komut (prompt) alır. Girdi kalıplarını analiz eder ve güvenliği tahmin eden yapılandırılmış bir JSON yanıtı döndürür.
+5.  **Karar:** Frontend, yapay zekanın adım adım analizini ve nihai kararını (SECURE veya DANGEROUS) ekranda gösterir.
+
+---
+*Monad Ekosistemi için ❤️ ile geliştirildi.*
